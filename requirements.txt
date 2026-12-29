@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+shap
+flask
+requests
+matplotlib
+tldextract
+python-whois
+pillow

@@ -1,0 +1,11 @@
+# 环境与缓存
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# 数据与模型（体积大，按 README 重新生成）
+data/
+models/
+*.joblib
+_check.pdf

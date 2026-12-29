@@ -1,0 +1,168 @@
+{
+  "n_explained": 1000,
+  "global_ranking": [
+    {
+      "feature": "NoOfExternalRef",
+      "mean_abs_shap": 0.16182
+    },
+    {
+      "feature": "IsHTTPS",
+      "mean_abs_shap": 0.099
+    },
+    {
+      "feature": "HasDescription",
+      "mean_abs_shap": 0.07583
+    },
+    {
+      "feature": "DomainTitleMatchScore",
+      "mean_abs_shap": 0.04171
+    },
+    {
+      "feature": "NoOfDegitsInURL",
+      "mean_abs_shap": 0.03512
+    },
+    {
+      "feature": "NoOfEmptyRef",
+      "mean_abs_shap": 0.03187
+    },
+    {
+      "feature": "SpacialCharRatioInURL",
+      "mean_abs_shap": 0.02947
+    },
+    {
+      "feature": "URLLength",
+      "mean_abs_shap": 0.0279
+    },
+    {
+      "feature": "NoOfLettersInURL",
+      "mean_abs_shap": 0.02459
+    },
+    {
+      "feature": "HasFavicon",
+      "mean_abs_shap": 0.02202
+    },
+    {
+      "feature": "IsResponsive",
+      "mean_abs_shap": 0.02024
+    },
+    {
+      "feature": "NoOfSubDomain",
+      "mean_abs_shap": 0.01038
+    },
+    {
+      "feature": "HasTitle",
+      "mean_abs_shap": 0.00935
+    },
+    {
+      "feature": "CharContinuationRate",
+      "mean_abs_shap": 0.00933
+    },
+    {
+      "feature": "DomainLength",
+      "mean_abs_shap": 0.00449
+    },
+    {
+      "feature": "TLDLength",
+      "mean_abs_shap": 0.00393
+    },
+    {
+      "feature": "suspicious_tld",
+      "mean_abs_shap": 0.00322
+    },
+    {
+      "feature": "min_levenshtein_to_brand",
+      "mean_abs_shap": 0.00308
+    },
+    {
+      "feature": "NoOfPopup",
+      "mean_abs_shap": 0.0025
+    },
+    {
+      "feature": "HasExternalFormSubmit",
+      "mean_abs_shap": 0.00064
+    },
+    {
+      "feature": "NoOfURLRedirect",
+      "mean_abs_shap": 0.0006
+    },
+    {
+      "feature": "HasPasswordField",
+      "mean_abs_shap": 0.00051
+    },
+    {
+      "feature": "NoOfSelfRedirect",
+      "mean_abs_shap": 0.00021
+    },
+    {
+      "feature": "brand_in_path",
+      "mean_abs_shap": 0.00011
+    },
+    {
+      "feature": "brand_in_host",
+      "mean_abs_shap": 0.00011
+    },
+    {
+      "feature": "brand_in_subdomain",
+      "mean_abs_shap": 8e-05
+    },
+    {
+      "feature": "hyphen_with_brand",
+      "mean_abs_shap": 6e-05
+    },
+    {
+      "feature": "brand_in_registered_domain",
+      "mean_abs_shap": 2e-05
+    },
+    {
+      "feature": "IsDomainIP",
+      "mean_abs_shap": 2e-05
+    },
+    {
+      "feature": "has_punycode_or_nonascii",
+      "mean_abs_shap": 0.0
+    }
+  ],
+  "example_url": "https://zebiaemoister.firebaseapp.com/",
+  "example_local": [
+    {
+      "feature": "NoOfExternalRef",
+      "value": 2.0,
+      "shap": 0.19071
+    },
+    {
+      "feature": "HasDescription",
+      "value": 0.0,
+      "shap": 0.0918
+    },
+    {
+      "feature": "NoOfLettersInURL",
+      "value": 27.0,
+      "shap": 0.06481
+    },
+    {
+      "feature": "DomainTitleMatchScore",
+      "value": 0.0,
+      "shap": 0.06438
+    },
+    {
+      "feature": "IsHTTPS",
+      "value": 1.0,
+      "shap": -0.03979
+    },
+    {
+      "feature": "CharContinuationRate",
+      "value": 0.56,
+      "shap": 0.03498
+    },
+    {
+      "feature": "URLLength",
+      "value": 37.0,
+      "shap": 0.03158
+    },
+    {
+      "feature": "NoOfEmptyRef",
+      "value": 0.0,
+      "shap": 0.02986
+    }
+  ]
+}

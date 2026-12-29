@@ -1,0 +1,40 @@
+{
+  "n_test_phish": 400,
+  "baseline_detect": [
+    {
+      "attack": "无（原始钓鱼样本）",
+      "detect_rate": 0.995
+    },
+    {
+      "attack": "homoglyph",
+      "detect_rate": 0.99
+    },
+    {
+      "attack": "shortener",
+      "detect_rate": 1.0
+    },
+    {
+      "attack": "padding",
+      "detect_rate": 1.0
+    }
+  ],
+  "after_augmentation": [
+    {
+      "attack": "homoglyph",
+      "detect_rate": 1.0
+    },
+    {
+      "attack": "shortener",
+      "detect_rate": 1.0
+    },
+    {
+      "attack": "padding",
+      "detect_rate": 1.0
+    }
+  ],
+  "clean_test_accuracy": {
+    "original_model": 0.994,
+    "adversarial_trained": 0.9933
+  },
+  "note": "短链攻击在 URL 层面无可见特征，属于结构性盲区；增强训练主要改善同形字符与参数填充。"
+}

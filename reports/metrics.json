@@ -1,0 +1,238 @@
+{
+  "split": "GroupShuffleSplit by Domain, test_size=0.3",
+  "n_train": 6998,
+  "n_test": 3002,
+  "domain_overlap": 0,
+  "scenarios": {
+    "full_30": {
+      "n_features": 30,
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "TLDLength",
+        "NoOfSubDomain",
+        "IsDomainIP",
+        "IsHTTPS",
+        "NoOfLettersInURL",
+        "NoOfDegitsInURL",
+        "SpacialCharRatioInURL",
+        "CharContinuationRate",
+        "brand_in_host",
+        "brand_in_subdomain",
+        "brand_in_path",
+        "brand_in_registered_domain",
+        "hyphen_with_brand",
+        "min_levenshtein_to_brand",
+        "has_punycode_or_nonascii",
+        "suspicious_tld",
+        "HasTitle",
+        "DomainTitleMatchScore",
+        "HasFavicon",
+        "HasDescription",
+        "NoOfPopup",
+        "HasExternalFormSubmit",
+        "HasPasswordField",
+        "NoOfURLRedirect",
+        "NoOfSelfRedirect",
+        "IsResponsive",
+        "NoOfExternalRef",
+        "NoOfEmptyRef"
+      ],
+      "RandomForest": {
+        "name": "RandomForest",
+        "accuracy": 0.996,
+        "precision": 0.9968,
+        "recall": 0.9955,
+        "f1": 0.9961,
+        "roc_auc": 0.9998,
+        "confusion_matrix": [
+          [
+            1456,
+            5
+          ],
+          [
+            7,
+            1534
+          ]
+        ]
+      },
+      "LogisticRegression": {
+        "name": "LogisticRegression",
+        "accuracy": 0.9947,
+        "precision": 0.9955,
+        "recall": 0.9942,
+        "f1": 0.9948,
+        "roc_auc": 0.9998,
+        "confusion_matrix": [
+          [
+            1454,
+            7
+          ],
+          [
+            9,
+            1532
+          ]
+        ]
+      },
+      "rf_top_features": [
+        {
+          "feature": "NoOfExternalRef",
+          "importance": 0.32743
+        },
+        {
+          "feature": "HasDescription",
+          "importance": 0.15606
+        },
+        {
+          "feature": "IsHTTPS",
+          "importance": 0.10849
+        },
+        {
+          "feature": "DomainTitleMatchScore",
+          "importance": 0.06172
+        },
+        {
+          "feature": "NoOfEmptyRef",
+          "importance": 0.05305
+        },
+        {
+          "feature": "NoOfDegitsInURL",
+          "importance": 0.05015
+        },
+        {
+          "feature": "URLLength",
+          "importance": 0.03871
+        },
+        {
+          "feature": "IsResponsive",
+          "importance": 0.03797
+        },
+        {
+          "feature": "SpacialCharRatioInURL",
+          "importance": 0.0376
+        },
+        {
+          "feature": "NoOfLettersInURL",
+          "importance": 0.03037
+        },
+        {
+          "feature": "HasFavicon",
+          "importance": 0.03023
+        },
+        {
+          "feature": "NoOfSubDomain",
+          "importance": 0.01566
+        }
+      ]
+    },
+    "url_only_18": {
+      "n_features": 18,
+      "features": [
+        "URLLength",
+        "DomainLength",
+        "TLDLength",
+        "NoOfSubDomain",
+        "IsDomainIP",
+        "IsHTTPS",
+        "NoOfLettersInURL",
+        "NoOfDegitsInURL",
+        "SpacialCharRatioInURL",
+        "CharContinuationRate",
+        "brand_in_host",
+        "brand_in_subdomain",
+        "brand_in_path",
+        "brand_in_registered_domain",
+        "hyphen_with_brand",
+        "min_levenshtein_to_brand",
+        "has_punycode_or_nonascii",
+        "suspicious_tld"
+      ],
+      "RandomForest": {
+        "name": "RandomForest",
+        "accuracy": 0.9943,
+        "precision": 0.9935,
+        "recall": 0.9955,
+        "f1": 0.9945,
+        "roc_auc": 0.9986,
+        "confusion_matrix": [
+          [
+            1451,
+            10
+          ],
+          [
+            7,
+            1534
+          ]
+        ]
+      },
+      "LogisticRegression": {
+        "name": "LogisticRegression",
+        "accuracy": 0.984,
+        "precision": 0.9857,
+        "recall": 0.9831,
+        "f1": 0.9844,
+        "roc_auc": 0.9974,
+        "confusion_matrix": [
+          [
+            1439,
+            22
+          ],
+          [
+            26,
+            1515
+          ]
+        ]
+      },
+      "rf_top_features": [
+        {
+          "feature": "IsHTTPS",
+          "importance": 0.38442
+        },
+        {
+          "feature": "NoOfDegitsInURL",
+          "importance": 0.12154
+        },
+        {
+          "feature": "SpacialCharRatioInURL",
+          "importance": 0.11517
+        },
+        {
+          "feature": "URLLength",
+          "importance": 0.09765
+        },
+        {
+          "feature": "NoOfLettersInURL",
+          "importance": 0.09246
+        },
+        {
+          "feature": "NoOfSubDomain",
+          "importance": 0.05011
+        },
+        {
+          "feature": "CharContinuationRate",
+          "importance": 0.05008
+        },
+        {
+          "feature": "DomainLength",
+          "importance": 0.03233
+        },
+        {
+          "feature": "min_levenshtein_to_brand",
+          "importance": 0.02106
+        },
+        {
+          "feature": "suspicious_tld",
+          "importance": 0.0183
+        },
+        {
+          "feature": "TLDLength",
+          "importance": 0.01489
+        },
+        {
+          "feature": "brand_in_host",
+          "importance": 0.00093
+        }
+      ]
+    }
+  }
+}

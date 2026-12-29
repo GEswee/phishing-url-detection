@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>钓鱼 URL 检测系统</title>
+<style>
+  :root { --bg:#0f1621; --card:#172030; --line:#263348; --text:#e6edf6; --muted:#8ba0b8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+         background: var(--bg); color: var(--text); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 22px; margin: 0 0 6px; letter-spacing: .5px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 26px; }
+  form { display: flex; gap: 10px; }
+  input[type=text] { flex:1; padding: 14px 16px; border-radius: 10px; border:1px solid var(--line);
+                     background: var(--card); color: var(--text); font-size: 15px; outline: none; }
+  input[type=text]:focus { border-color:#4a8cff; }
+  button { padding: 14px 26px; border-radius: 10px; border: none; cursor: pointer;
+           background:#2f6fed; color:#fff; font-size:15px; }
+  button:hover { background:#3d7bf5; }
+  .card { margin-top: 22px; background: var(--card); border:1px solid var(--line);
+          border-radius: 14px; padding: 22px; }
+  .score-row { display:flex; align-items:center; gap: 22px; flex-wrap: wrap; }
+  .score { font-size: 46px; font-weight: 700; line-height: 1; }
+  .badge { padding: 4px 12px; border-radius: 999px; font-size: 13px; color:#fff; }
+  .url { color: var(--muted); font-size: 13px; word-break: break-all; margin-top: 8px; }
+  h2 { font-size: 15px; margin: 26px 0 12px; color:#cfe0f5; }
+  .feat { margin-bottom: 12px; }
+  .feat-head { display:flex; justify-content: space-between; font-size: 13px; margin-bottom: 4px; }
+  .feat-head .val { color: var(--muted); }
+  .bar { height: 8px; border-radius: 4px; background:#22304a; overflow:hidden; }
+  .bar > i { display:block; height:100%; border-radius:4px; }
+  .pos { background:#e05252; }
+  .neg { background:#3f9d6b; }
+  table { width:100%; border-collapse: collapse; margin-top: 8px; font-size: 13px; }
+  th, td { text-align:left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 500; }
+  .foot { color:#6b8098; font-size: 12px; margin-top: 26px; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>钓鱼 URL 检测系统</h1>
+  <div class="sub">基于多维度特征与可解释机器学习 · 随机森林 · SHAP 解释</div>
+
+  <form method="post">
+    <input type="text" name="url" placeholder="输入待检测的 URL，例如 http://paypal-secure-login.tk/verify" value="{{ result.url if result else '' }}" autofocus>
+    <button type="submit">检测</button>
+  </form>
+
+  {% if result %}
+  <div class="card">
+    <div class="score-row">
+      <div class="score" style="color: {{ result.color }}">{{ result.score }}<span style="font-size:18px">/100</span></div>
+      <div>
+        <div class="badge" style="background: {{ result.color }}">{{ result.level }}</div>
+        <div class="url">{{ result.url }}</div>
+      </div>
+    </div>
+
+    <h2>为什么这样判？—— 贡献最大的特征（SHAP）</h2>
+    {% for t in result.top %}
+    <div class="feat">
+      <div class="feat-head">
+        <span>{{ t.label }} <span class="val">= {{ t.value }}</span></span>
+        <span class="val">{{ t.direction }} {{ t.shap > 0 and '+' or '' }}{{ t.shap }}</span>
+      </div>
+      <div class="bar"><i class="{{ 'pos' if t.shap > 0 else 'neg' }}" style="width: {{ t.bar }}%"></i></div>
+    </div>
+    {% endfor %}
+
+    <h2>全部 18 维 URL 特征</h2>
+    <table>
+      <tr><th>特征</th><th>取值</th></tr>
+      {% for k, v in result.features.items() %}
+      <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+  {% endif %}
+
+  <div class="foot">
+    在线版仅使用 18 维 URL 侧特征（域名结构 + 品牌词仿冒），可实时计算；<br>
+    页面内容与行为重定向维度依赖离线采集，仅在离线 30 维模型中参与训练与评估。
+  </div>
+</div>
+</body>
+</html>
